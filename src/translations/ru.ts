@@ -64,8 +64,8 @@ export const ru: TranslationType = {
     cancelReservation: "Отменить бронирование",
     splitRequestsTitle: "Запросы на совместное бронирование желания",
     splitRequestsDescription: "Другие пользователи смогут увидеть ваш запрос и написать вам, чтобы обсудить подарок.",
-    splitRequestsInvisibleToOwnerDescription: "Владелец списка желаний решил не иметь возможности видеть эти зпросы.",
-    splitRequestsVisibleToOwnerDescription: "Владелец списка желаний решил иметь возможность видеть эти зпросы.",
+    splitRequestsInvisibleToOwnerDescription: "Владелец списка желаний решил не иметь возможности видеть эти запросы.",
+    splitRequestsVisibleToOwnerDescription: "Владелец списка желаний решил иметь возможность видеть эти запросы.",
     createSplitRequest: "Создать запрос на совместное бронирование",
     removeSplitRequest: "Удалить запрос на совместное бронирование",
     toast: {
