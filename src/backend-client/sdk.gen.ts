@@ -28,7 +28,7 @@ export const getApiSharedWishlist = <ThrowOnError extends boolean = false>(optio
 });
 
 /**
- * creates wishlist
+ * removes a friend and revokes both users' wishlist access and gift participation
  */
 export const deleteApiUserFriend = <ThrowOnError extends boolean = false>(options: Options<DeleteApiUserFriendData, ThrowOnError>) => (options.client ?? client).delete<DeleteApiUserFriendResponses, DeleteApiUserFriendErrors, ThrowOnError>({
     security: [{ name: 'Authorization', type: 'apiKey' }],
@@ -37,7 +37,7 @@ export const deleteApiUserFriend = <ThrowOnError extends boolean = false>(option
 });
 
 /**
- * creates a friend request to another user
+ * sends a friend request or accepts an incoming request from that user
  */
 export const postApiUserFriendRequest = <ThrowOnError extends boolean = false>(options: Options<PostApiUserFriendRequestData, ThrowOnError>) => (options.client ?? client).post<PostApiUserFriendRequestResponses, PostApiUserFriendRequestErrors, ThrowOnError>({
     security: [{ name: 'Authorization', type: 'apiKey' }],
@@ -55,7 +55,7 @@ export const postApiUserFriendRequestAccept = <ThrowOnError extends boolean = fa
 });
 
 /**
- * accepts an incoming friend request
+ * denies an incoming friend request
  */
 export const postApiUserFriendRequestDeny = <ThrowOnError extends boolean = false>(options: Options<PostApiUserFriendRequestDenyData, ThrowOnError>) => (options.client ?? client).post<PostApiUserFriendRequestDenyResponses, PostApiUserFriendRequestDenyErrors, ThrowOnError>({
     security: [{ name: 'Authorization', type: 'apiKey' }],
@@ -82,7 +82,7 @@ export const getApiUserFriendWishlistItems = <ThrowOnError extends boolean = fal
 });
 
 /**
- * reserves friend's wish
+ * cancels the user's own reservation
  */
 export const postApiUserFriendWishlistWishReservationCancel = <ThrowOnError extends boolean = false>(options: Options<PostApiUserFriendWishlistWishReservationCancelData, ThrowOnError>) => (options.client ?? client).post<PostApiUserFriendWishlistWishReservationCancelResponses, PostApiUserFriendWishlistWishReservationCancelErrors, ThrowOnError>({
     security: [{ name: 'Authorization', type: 'apiKey' }],
@@ -100,7 +100,7 @@ export const postApiUserFriendWishlistWishReservationReserve = <ThrowOnError ext
 });
 
 /**
- * creates wish split request
+ * deletes the user's own split request
  */
 export const deleteApiUserFriendWishlistWishSplitRequest = <ThrowOnError extends boolean = false>(options: Options<DeleteApiUserFriendWishlistWishSplitRequestData, ThrowOnError>) => (options.client ?? client).delete<DeleteApiUserFriendWishlistWishSplitRequestResponses, DeleteApiUserFriendWishlistWishSplitRequestErrors, ThrowOnError>({
     security: [{ name: 'Authorization', type: 'apiKey' }],
@@ -194,7 +194,7 @@ export const deleteApiUserWish = <ThrowOnError extends boolean = false>(options:
 });
 
 /**
- * creates wishlist
+ * deletes wishlist
  */
 export const deleteApiUserWishlist = <ThrowOnError extends boolean = false>(options: Options<DeleteApiUserWishlistData, ThrowOnError>) => (options.client ?? client).delete<DeleteApiUserWishlistResponses, DeleteApiUserWishlistErrors, ThrowOnError>({
     security: [{ name: 'Authorization', type: 'apiKey' }],
@@ -203,7 +203,10 @@ export const deleteApiUserWishlist = <ThrowOnError extends boolean = false>(opti
 });
 
 /**
- * creates wishlist
+ * updates wishlist and its access grants
+ *
+ * For a private wishlist, an omitted users_with_access preserves friend grants and an empty array clears them.
+ * An optional users_with_link_access array retains only the listed existing link grants. Omit it to preserve all link grants.
  */
 export const patchApiUserWishlist = <ThrowOnError extends boolean = false>(options: Options<PatchApiUserWishlistData, ThrowOnError>) => (options.client ?? client).patch<PatchApiUserWishlistResponses, PatchApiUserWishlistErrors, ThrowOnError>({
     security: [{ name: 'Authorization', type: 'apiKey' }],

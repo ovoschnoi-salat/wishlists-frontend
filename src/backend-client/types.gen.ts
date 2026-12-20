@@ -4,7 +4,7 @@ export type ClientOptions = {
     baseUrl: 'localhost:8080' | (string & {});
 };
 
-export type CodesErrorCode = 0 | 1001 | 1002 | 1003 | 1004 | 1005 | 1006 | 2001 | 2002 | 3001 | 6666;
+export type CodesErrorCode = 0 | 1001 | 1002 | 1003 | 1004 | 1005 | 1006 | 1007 | 2001 | 2002 | 3001 | 6666;
 
 export type ServiceCreateWishlistItemRequest = {
     description?: string;
@@ -60,6 +60,15 @@ export type ServiceIncomingFriendsRequestsCountResponse = {
 };
 
 export type ServiceSplitRequestPrivacy = 'unknown' | 'invisible_to_owner' | 'visible_to_owner';
+
+export type ServiceUpdateWishlistRequest = {
+    description?: string;
+    is_private?: boolean;
+    split_request_privacy?: ServiceSplitRequestPrivacy;
+    title?: string;
+    users_with_access?: Array<number>;
+    users_with_link_access?: Array<number>;
+};
 
 export type ServiceUserSettings = {
     displayed_name?: string;
@@ -118,6 +127,10 @@ export type GetApiSharedWishlistErrors = {
      */
     401: SubcodeErrorsResponse;
     /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
+    /**
      * Internal Server Error
      */
     500: SubcodeErrorsResponse;
@@ -156,6 +169,10 @@ export type DeleteApiUserFriendErrors = {
      */
     401: SubcodeErrorsResponse;
     /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
+    /**
      * Internal Server Error
      */
     500: SubcodeErrorsResponse;
@@ -191,6 +208,10 @@ export type PostApiUserFriendRequestErrors = {
      * Unauthorized
      */
     401: SubcodeErrorsResponse;
+    /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
     /**
      * Internal Server Error
      */
@@ -228,6 +249,10 @@ export type PostApiUserFriendRequestAcceptErrors = {
      */
     401: SubcodeErrorsResponse;
     /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
+    /**
      * Internal Server Error
      */
     500: SubcodeErrorsResponse;
@@ -264,6 +289,10 @@ export type PostApiUserFriendRequestDenyErrors = {
      */
     401: SubcodeErrorsResponse;
     /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
+    /**
      * Internal Server Error
      */
     500: SubcodeErrorsResponse;
@@ -299,6 +328,10 @@ export type GetApiUserFriendWishlistItemErrors = {
      * Unauthorized
      */
     401: SubcodeErrorsResponse;
+    /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
     /**
      * Internal Server Error
      */
@@ -338,6 +371,10 @@ export type GetApiUserFriendWishlistItemsErrors = {
      */
     401: SubcodeErrorsResponse;
     /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
+    /**
      * Internal Server Error
      */
     500: SubcodeErrorsResponse;
@@ -376,6 +413,10 @@ export type PostApiUserFriendWishlistWishReservationCancelErrors = {
      */
     401: SubcodeErrorsResponse;
     /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
+    /**
      * Internal Server Error
      */
     500: SubcodeErrorsResponse;
@@ -411,6 +452,14 @@ export type PostApiUserFriendWishlistWishReservationReserveErrors = {
      * Unauthorized
      */
     401: SubcodeErrorsResponse;
+    /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
+    /**
+     * Conflict
+     */
+    409: SubcodeErrorsResponse;
     /**
      * Internal Server Error
      */
@@ -448,6 +497,10 @@ export type DeleteApiUserFriendWishlistWishSplitRequestErrors = {
      */
     401: SubcodeErrorsResponse;
     /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
+    /**
      * Internal Server Error
      */
     500: SubcodeErrorsResponse;
@@ -484,6 +537,14 @@ export type PostApiUserFriendWishlistWishSplitRequestErrors = {
      */
     401: SubcodeErrorsResponse;
     /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
+    /**
+     * Conflict
+     */
+    409: SubcodeErrorsResponse;
+    /**
      * Internal Server Error
      */
     500: SubcodeErrorsResponse;
@@ -519,6 +580,10 @@ export type GetApiUserFriendWishlistsErrors = {
      * Unauthorized
      */
     401: SubcodeErrorsResponse;
+    /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
     /**
      * Internal Server Error
      */
@@ -733,6 +798,10 @@ export type DeleteApiUserWishErrors = {
      */
     401: SubcodeErrorsResponse;
     /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
+    /**
      * Internal Server Error
      */
     500: SubcodeErrorsResponse;
@@ -769,6 +838,10 @@ export type DeleteApiUserWishlistErrors = {
      */
     401: SubcodeErrorsResponse;
     /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
+    /**
      * Internal Server Error
      */
     500: SubcodeErrorsResponse;
@@ -787,7 +860,7 @@ export type PatchApiUserWishlistData = {
     /**
      * request body
      */
-    body: ServiceCreateWishlistRequest;
+    body: ServiceUpdateWishlistRequest;
     path?: never;
     query: {
         /**
@@ -807,6 +880,10 @@ export type PatchApiUserWishlistErrors = {
      * Unauthorized
      */
     401: SubcodeErrorsResponse;
+    /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
     /**
      * Internal Server Error
      */
@@ -868,6 +945,10 @@ export type GetApiUserWishlistAccessData = {
          * Wishlist ID
          */
         wishlist_id: number;
+        /**
+         * Access source (friend or link, defaults to friend)
+         */
+        source?: string;
     };
     url: '/api/user/wishlist/access';
 };
@@ -881,6 +962,10 @@ export type GetApiUserWishlistAccessErrors = {
      * Unauthorized
      */
     401: SubcodeErrorsResponse;
+    /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
     /**
      * Internal Server Error
      */
@@ -965,6 +1050,10 @@ export type PatchApiUserWishlistItemErrors = {
      */
     401: SubcodeErrorsResponse;
     /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
+    /**
      * Internal Server Error
      */
     500: SubcodeErrorsResponse;
@@ -1000,6 +1089,10 @@ export type PostApiUserWishlistItemErrors = {
      * Unauthorized
      */
     401: SubcodeErrorsResponse;
+    /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
     /**
      * Internal Server Error
      */
@@ -1080,6 +1173,10 @@ export type GetApiUserWishlistItemsErrors = {
      * Unauthorized
      */
     401: SubcodeErrorsResponse;
+    /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
     /**
      * Internal Server Error
      */

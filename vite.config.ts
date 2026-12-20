@@ -29,8 +29,8 @@ export default defineConfig({
     // Exposes your dev server and makes it accessible for the devices in the same network.
     host: true,
     https: process.env.HTTPS ? {
-      key: fs.readFileSync('../localhost-ip.key'),
-      cert: fs.readFileSync('../localhost-ip.crt'),
+      key: fs.readFileSync('../localhost-key.pem'),
+      cert: fs.readFileSync('../localhost.pem'),
     } : undefined,
   },
 });

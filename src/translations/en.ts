@@ -14,7 +14,7 @@ export const en: TranslationType = {
     description: "Description",
     editWishlist: "Edit wishlist",
     shareWishlist: "Share wishlist",
-    shareDescription: "Users with this link will be added to your friends and added to wishlist access list if it is private",
+    shareDescription: "Users with this link will be granted access only to this wishlist.",
     wishes: "Wishes",
     addWish: "Add wish",
     privacySettings: "Privacy settings",
