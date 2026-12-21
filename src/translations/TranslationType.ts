@@ -135,4 +135,9 @@ export interface TranslationType {
   loading: string;
   invalidState: string;
   invalidStartParam: string;
+  backendErrors: {
+    generic: string;
+    copy: string;
+    codes: Record<`${number}`, string>;
+  };
 }

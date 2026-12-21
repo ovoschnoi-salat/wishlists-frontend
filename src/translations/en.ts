@@ -137,6 +137,23 @@ export const en: TranslationType = {
   loading: "Loading...",
   invalidState: "Invalid state",
   invalidStartParam: "Invalid start param",
+  backendErrors: {
+    generic: "Couldn’t complete the request",
+    copy: "Copy",
+    codes: {
+      1001: "Couldn’t sign you in",
+      1002: "Something went wrong on the server",
+      1003: "The requested resource was not found",
+      1004: "You don’t have access",
+      1005: "Invalid request",
+      1006: "Invalid request parameters",
+      1007: "This action conflicts with the current state",
+      2001: "User not found",
+      2002: "You can’t send yourself a friend request",
+      3001: "Wish not found",
+      6666: "Test error",
+    },
+  },
 }
 
 export default en;

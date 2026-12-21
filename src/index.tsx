@@ -37,18 +37,23 @@ try {
   })
     .then(async () => {
       const {data, error} = await getApiUserSettings()
+        .catch((error: unknown) => ({data: undefined, error}));
 
-      if (error) {
-        root.render(<Toaster position="bottom-center"/>)
-        toast.error(<ToastBackendError error={error}/>)
-      } else {
-        await i18next.changeLanguage(data.language)
-        root.render(
-          <StrictMode>
-            <App/>
-          </StrictMode>,
-        );
+      if (!data) {
+        const telegramLanguage = launchParams.tgWebAppData?.user?.language_code;
+        const language = telegramLanguage?.split("-")[0].toLowerCase() === "ru" ? "ru" : "en";
+        await i18next.changeLanguage(language);
+        root.render(<Toaster position="bottom-center"/>);
+        toast.error(<ToastBackendError error={error}/>);
+        return;
       }
+
+      await i18next.changeLanguage(data.language);
+      root.render(
+        <StrictMode>
+          <App/>
+        </StrictMode>,
+      );
     })
 } catch (e) {
   console.error(e);
