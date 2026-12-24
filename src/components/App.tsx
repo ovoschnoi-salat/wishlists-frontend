@@ -20,6 +20,7 @@ import {
   WishlistPage,
   FriendWishPage,
   EditWishlistPage,
+  WishlistLinkAccessPage,
   EditWishPage,
   SettingsPage
 } from "@/pages";
@@ -77,7 +78,11 @@ const router = createBrowserRouter([
         {path: '/wishlists', Component: WishlistsPage},
         {path: '/wishlists/new', Component: NewWishlistPage},
         {path: '/wishlist', Component: WishlistPage},
-        {path: '/wishlist/edit', Component: EditWishlistPage},
+        {
+          path: '/wishlist/edit',
+          Component: EditWishlistPage,
+          children: [{path: 'link-access', Component: WishlistLinkAccessPage}],
+        },
         {path: '/wishlist/items/new', Component: NewWishPage},
         {path: '/wishlist/item', Component: WishPage},
         {path: '/wishlist/item/edit', Component: EditWishPage},

@@ -85,6 +85,11 @@ export type ServiceWishlist = {
     title?: string;
 };
 
+export type ServiceWishlistAccessList = {
+    users_with_access?: Array<ServiceFriend>;
+    users_with_link_access?: Array<ServiceFriend>;
+};
+
 export type ServiceWishlistItem = {
     description?: string;
     id?: number;
@@ -945,10 +950,6 @@ export type GetApiUserWishlistAccessData = {
          * Wishlist ID
          */
         wishlist_id: number;
-        /**
-         * Access source (friend or link, defaults to friend)
-         */
-        source?: string;
     };
     url: '/api/user/wishlist/access';
 };
@@ -978,10 +979,54 @@ export type GetApiUserWishlistAccessResponses = {
     /**
      * OK
      */
-    200: Array<number>;
+    200: ServiceWishlistAccessList;
 };
 
 export type GetApiUserWishlistAccessResponse = GetApiUserWishlistAccessResponses[keyof GetApiUserWishlistAccessResponses];
+
+export type DeleteApiUserWishlistAccessLinkData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Wishlist ID
+         */
+        wishlist_id: number;
+        /**
+         * ID of the user whose link access is revoked
+         */
+        user_id: number;
+    };
+    url: '/api/user/wishlist/access/link';
+};
+
+export type DeleteApiUserWishlistAccessLinkErrors = {
+    /**
+     * Bad Request
+     */
+    400: SubcodeErrorsResponse;
+    /**
+     * Unauthorized
+     */
+    401: SubcodeErrorsResponse;
+    /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
+    /**
+     * Internal Server Error
+     */
+    500: SubcodeErrorsResponse;
+};
+
+export type DeleteApiUserWishlistAccessLinkError = DeleteApiUserWishlistAccessLinkErrors[keyof DeleteApiUserWishlistAccessLinkErrors];
+
+export type DeleteApiUserWishlistAccessLinkResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
 
 export type GetApiUserWishlistItemData = {
     body?: never;

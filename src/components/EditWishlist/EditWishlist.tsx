@@ -1,11 +1,11 @@
-import {ChangeEvent, memo, ReactNode, useCallback, useState} from 'react';
+import {ChangeEvent, memo, useCallback, useState} from 'react';
 import {
   Section,
   Cell,
   Switch,
   Input,
   Textarea,
-  Badge, ButtonCell, Select,
+  Badge, ButtonCell, Navigation, Select,
 } from '@telegram-apps/telegram-ui';
 import type {FC} from 'react';
 import {SelectFriends} from "@/components/SelectFriends/SelectFriends.tsx";
@@ -22,6 +22,7 @@ interface editWishlistProps {
   friends: Friend[];
   onSave: (wishlist: ServiceCreateWishlistRequest) => Promise<void>;
   onDelete?: () => Promise<void>;
+  onOpenLinkAccess?: () => void;
 }
 
 interface ServiceSplitRequestPrivacyOption {
@@ -45,7 +46,8 @@ export const EditWishlist: FC<editWishlistProps> = memo(function EditWishlist({
                                                                                 friendsWithAccess,
                                                                                 friends,
                                                                                 onSave,
-                                                                                onDelete
+                                                                                onDelete,
+                                                                                onOpenLinkAccess
                                                                               }) {
   const {t} = useTranslation();
   const [title, setTitle] = useState(wishlist.title!);
@@ -111,34 +113,6 @@ export const EditWishlist: FC<editWishlistProps> = memo(function EditWishlist({
     />
   }
 
-  const privacyCells: ReactNode[] = [
-    <Cell
-      key="privacySwitch"
-      after={
-        <Switch
-          disabled={isDeleting || isSaving}
-          checked={isPrivate}
-          onChange={handlePressIsPrivate}
-        />
-      }
-    >
-      {t('wishlist.privateList')}
-    </Cell>
-  ]
-
-  if (isPrivate) {
-    privacyCells.push([
-      <Cell
-        key="accessList"
-        disabled={isDeleting || isSaving}
-        after={<Badge type="number">{usersWithAccess.length}</Badge>}
-        onClick={handleUsersWithAccessPress}
-      >
-        {t('wishlist.accessList')}
-      </Cell>
-    ])
-  }
-
   return (
     <>
       <Section
@@ -169,7 +143,33 @@ export const EditWishlist: FC<editWishlistProps> = memo(function EditWishlist({
       <Section
         header={t('wishlist.privacySettings')}
       >
-        {...privacyCells}
+        <Cell
+            key="privacySwitch"
+            after={
+              <Switch
+                  disabled={isDeleting || isSaving}
+                  checked={isPrivate}
+                  onChange={handlePressIsPrivate}
+              />
+            }
+        >
+          {t('wishlist.privateList')}
+        </Cell>
+        {isPrivate &&  <Cell
+            key="accessList"
+            disabled={isDeleting || isSaving}
+            after={<Badge type="number">{usersWithAccess.length}</Badge>}
+            onClick={handleUsersWithAccessPress}
+        >
+          {t('wishlist.accessList')}
+        </Cell>}
+        {onOpenLinkAccess && <Cell
+          disabled={isDeleting || isSaving}
+          after={<Navigation/>}
+          onClick={onOpenLinkAccess}
+        >
+          {t('wishlist.linkAccess.title')}
+        </Cell>}
       </Section>
 
       {/* Split Requests Privacy Settings Section */}

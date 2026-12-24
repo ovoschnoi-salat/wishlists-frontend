@@ -21,6 +21,15 @@ export interface TranslationType {
     splitRequestsInvisibleToOwner: string;
     splitRequestsVisibleToOwner: string;
     accessList: string;
+    linkAccess: {
+      title: string;
+      empty: string;
+      remove: string;
+      confirmTitle: string;
+      confirmMessage: string;
+      removeError: string;
+      retry: string;
+    };
     save: string;
     remove: string;
     removeQuestion: string;

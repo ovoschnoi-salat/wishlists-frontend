@@ -1,14 +1,14 @@
-import {List} from '@telegram-apps/telegram-ui';
+import {ButtonCell, List, Section} from '@telegram-apps/telegram-ui';
 import {FC, memo} from 'react';
 
 import {
   deleteApiUserWishlist,
   patchApiUserWishlist,
-  ServiceCreateWishlistRequest,
+  ServiceUpdateWishlistRequest,
   ServiceWishlist,
 } from '@/backend-client';
 import {Page} from "@/components/Page.tsx";
-import {useLocation, useNavigate} from "react-router";
+import {useLocation, useNavigate, useOutlet} from "react-router";
 import {useBackendFriends} from "@/hooks/useBackendFriends.tsx";
 import {useBackendWishlistAccessList} from "@/hooks/useBackendWishlistAccessList.tsx";
 import {EditWishlist} from "@/components/EditWishlist/EditWishlist.tsx";
@@ -28,14 +28,15 @@ export const EditWishlistPage: FC = memo(function EditWishlistPage() {
   const {t} = useTranslation();
 
   const wishlist = useLocationState()
+  const outlet = useOutlet()
 
-  if (!wishlist) {
+  if (wishlist?.id === undefined) {
     throw t('invalidState')
   }
 
   const {friends, isLoading} = useBackendFriends();
 
-  const {accessList, isLoading: isLoadingAccessList} = useBackendWishlistAccessList(wishlist.id!)
+  const {accessList, isLoading: isLoadingAccessList, refetch} = useBackendWishlistAccessList(wishlist.id)
 
   const handleDeleteWishlist = async () => {
     if (!await showDestructivePopup(
@@ -62,7 +63,7 @@ export const EditWishlistPage: FC = memo(function EditWishlistPage() {
     navigate(-1)
   };
 
-  const handleSaveWishlist = async (newWishlist: ServiceCreateWishlistRequest) => {
+  const handleSaveWishlist = async (newWishlist: ServiceUpdateWishlistRequest) => {
     const toastId = toast.loading(t('wishlist.toast.editing'))
 
     const {data, error} = await patchApiUserWishlist({
@@ -80,22 +81,27 @@ export const EditWishlistPage: FC = memo(function EditWishlistPage() {
     navigate(`..`, {replace: true, relative: "path", state: data})
   };
 
-  if (isLoading || isLoadingAccessList) {
-    return <Loading/>
-  }
+  const friendsWithAccess = (accessList?.users_with_access ?? [])
+    .flatMap(({id}) => id === undefined ? [] : [id])
 
   return <Page
-    backNavFn={() => {
+    backNavFn={outlet ? undefined : () => {
       navigate(`..`, {replace: true, relative: "path", state: wishlist})
     }}>
-    <List>
-      <EditWishlist
-        wishlist={wishlist}
-        friendsWithAccess={accessList}
-        friends={friends}
-        onSave={handleSaveWishlist}
-        onDelete={handleDeleteWishlist}
-      />
-    </List>
+    <div hidden={!!outlet}>
+      {isLoading || isLoadingAccessList ? <Loading/> : <List>
+        {accessList ? <EditWishlist
+          wishlist={wishlist}
+          friendsWithAccess={friendsWithAccess}
+          friends={friends}
+          onSave={handleSaveWishlist}
+          onDelete={handleDeleteWishlist}
+          onOpenLinkAccess={() => navigate('link-access', {state: wishlist})}
+        /> : <Section>
+          <ButtonCell onClick={refetch}>{t('wishlist.linkAccess.retry')}</ButtonCell>
+        </Section>}
+      </List>}
+    </div>
+    {outlet}
   </Page>
 });

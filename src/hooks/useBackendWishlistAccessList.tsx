@@ -1,12 +1,12 @@
 import {useState, useEffect, useCallback} from 'react';
-import {getApiUserWishlistAccess} from '@/backend-client';
+import {getApiUserWishlistAccess, ServiceWishlistAccessList} from '@/backend-client';
 import {loadResult} from "@/hooks/loaderProps.ts";
 import {toast} from "react-hot-toast";
 import {ToastBackendError} from "@/components/ToastBackendError/ToastBackendError.tsx";
 
-export const useBackendWishlistAccessList = (wishlistId: number): loadResult & { accessList: number[] } => {
-  const [data, setData] = useState<number[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+export const useBackendWishlistAccessList = (wishlistId: number): loadResult & { accessList?: ServiceWishlistAccessList } => {
+  const [data, setData] = useState<ServiceWishlistAccessList>();
+  const [isLoading, setIsLoading] = useState(true);
 
   const fetch = useCallback(async () => {
     try {
@@ -14,12 +14,12 @@ export const useBackendWishlistAccessList = (wishlistId: number): loadResult & {
 
       const {data, error} = await getApiUserWishlistAccess({
         query: {
-          wishlist_id: wishlistId!
+          wishlist_id: wishlistId
         }
       });
 
       if (error) {
-        setData([]);
+        setData(undefined);
         toast.error(<ToastBackendError error={error}/>)
         return
       }

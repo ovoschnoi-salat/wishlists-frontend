@@ -5,6 +5,7 @@ export {WishlistsPage} from './WishlistsPage/WishlistsPage.tsx';
 export {NewWishlistPage} from './NewWishlistPage/NewWishlistPage.tsx';
 export {WishlistPage} from '@/pages/WishlistPage/WishlistPage.tsx';
 export {EditWishlistPage} from './EditWishlistPage/EditWishlistPage.tsx';
+export {WishlistLinkAccessPage} from './WishlistLinkAccessPage/WishlistLinkAccessPage.tsx';
 export {NewWishPage} from '@/pages/NewWishPage/NewWishPage.tsx';
 export {WishPage} from '@/pages/WishPage/WishPage.tsx';
 export {EditWishPage} from '@/pages/EditWishPage/EditWishPage.tsx';
