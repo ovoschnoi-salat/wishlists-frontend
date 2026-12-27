@@ -77,7 +77,9 @@ export async function init(options: {
   if (viewport.mount.isAvailable()) {
     viewport.mount().then(async () => {
       viewport.bindCssVars();
-      await viewport.requestFullscreen();
+      if (!["macos", "tdesktop"].includes(retrieveLaunchParams().tgWebAppPlatform)) {
+        await viewport.requestFullscreen();
+      }
     });
   }
 
