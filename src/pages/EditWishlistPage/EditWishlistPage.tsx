@@ -1,9 +1,10 @@
 import {ButtonCell, List, Section} from '@telegram-apps/telegram-ui';
-import {FC, memo} from 'react';
+import {FC, memo, useEffect, useRef, useState} from 'react';
 
 import {
   deleteApiUserWishlist,
   patchApiUserWishlist,
+  postApiUserWishlistShareRotate,
   ServiceUpdateWishlistRequest,
   ServiceWishlist,
 } from '@/backend-client';
@@ -29,6 +30,12 @@ export const EditWishlistPage: FC = memo(function EditWishlistPage() {
 
   const wishlist = useLocationState()
   const outlet = useOutlet()
+  const [isRotatingLink, setIsRotatingLink] = useState(false)
+  const rotationInProgress = useRef(false)
+
+  useEffect(() => () => {
+    rotationInProgress.current = false
+  }, [])
 
   if (wishlist?.id === undefined) {
     throw t('invalidState')
@@ -81,6 +88,54 @@ export const EditWishlistPage: FC = memo(function EditWishlistPage() {
     navigate(`..`, {replace: true, relative: "path", state: data})
   };
 
+  const handleRotateShareLink = async () => {
+    if (rotationInProgress.current) {
+      return
+    }
+
+    rotationInProgress.current = true
+    setIsRotatingLink(true)
+    try {
+      const confirmed = await showDestructivePopup(
+        t('wishlist.linkAccess.rotateConfirmTitle'),
+        t('wishlist.linkAccess.rotateConfirmMessage'),
+        t('yes'),
+        t('no'),
+      )
+      if (!confirmed || !rotationInProgress.current) {
+        return
+      }
+
+      const {data, error} = await postApiUserWishlistShareRotate({
+        query: {wishlist_id: wishlist.id!},
+      })
+      if (error) {
+        toast.error(<ToastBackendError error={error}/>)
+        return
+      }
+      if (!data?.share_uuid) {
+        toast.error(t('wishlist.linkAccess.rotateError'))
+        return
+      }
+
+      if (rotationInProgress.current) {
+        navigate('.', {
+          replace: true,
+          preventScrollReset: true,
+          state: {...wishlist, share_uuid: data.share_uuid},
+        })
+      }
+      toast.success(t('wishlist.linkAccess.rotated'))
+    } catch {
+      toast.error(t('wishlist.linkAccess.rotateError'))
+    } finally {
+      if (rotationInProgress.current) {
+        rotationInProgress.current = false
+        setIsRotatingLink(false)
+      }
+    }
+  }
+
   const friendsWithAccess = (accessList?.users_with_access ?? [])
     .flatMap(({id}) => id === undefined ? [] : [id])
 
@@ -97,6 +152,8 @@ export const EditWishlistPage: FC = memo(function EditWishlistPage() {
           onSave={handleSaveWishlist}
           onDelete={handleDeleteWishlist}
           onOpenLinkAccess={() => navigate('link-access', {state: wishlist})}
+          onRotateShareLink={handleRotateShareLink}
+          isRotatingLink={isRotatingLink}
         /> : <Section>
           <ButtonCell onClick={refetch}>{t('wishlist.linkAccess.retry')}</ButtonCell>
         </Section>}

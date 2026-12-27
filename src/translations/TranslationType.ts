@@ -29,6 +29,12 @@ export interface TranslationType {
       confirmMessage: string;
       removeError: string;
       retry: string;
+      rotate: string;
+      rotating: string;
+      rotateConfirmTitle: string;
+      rotateConfirmMessage: string;
+      rotated: string;
+      rotateError: string;
     };
     save: string;
     remove: string;

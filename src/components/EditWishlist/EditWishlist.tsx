@@ -23,6 +23,8 @@ interface editWishlistProps {
   onSave: (wishlist: ServiceCreateWishlistRequest) => Promise<void>;
   onDelete?: () => Promise<void>;
   onOpenLinkAccess?: () => void;
+  onRotateShareLink?: () => Promise<void>;
+  isRotatingLink?: boolean;
 }
 
 interface ServiceSplitRequestPrivacyOption {
@@ -47,7 +49,9 @@ export const EditWishlist: FC<editWishlistProps> = memo(function EditWishlist({
                                                                                 friends,
                                                                                 onSave,
                                                                                 onDelete,
-                                                                                onOpenLinkAccess
+                                                                                onOpenLinkAccess,
+                                                                                onRotateShareLink,
+                                                                                isRotatingLink = false
                                                                               }) {
   const {t} = useTranslation();
   const [title, setTitle] = useState(wishlist.title!);
@@ -58,6 +62,7 @@ export const EditWishlist: FC<editWishlistProps> = memo(function EditWishlist({
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false)
   const [showSelectFriends, setShowSelectFriends] = useState(false);
+  const isBusy = isDeleting || isSaving || isRotatingLink;
 
   const handlePressIsPrivate = useCallback((e: ChangeEvent<HTMLInputElement>) => {
     setIsPrivate(e.target.checked)
@@ -119,7 +124,7 @@ export const EditWishlist: FC<editWishlistProps> = memo(function EditWishlist({
         header={t('wishlist.title')}
       >
         <Input
-          disabled={isDeleting || isSaving}
+          disabled={isBusy}
           placeholder={t('wishlist.title')}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
@@ -131,7 +136,7 @@ export const EditWishlist: FC<editWishlistProps> = memo(function EditWishlist({
         header={t('wishlist.description')}
       >
         <Textarea
-          disabled={isDeleting || isSaving}
+          disabled={isBusy}
           placeholder={t('wishlist.description')}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
@@ -147,7 +152,7 @@ export const EditWishlist: FC<editWishlistProps> = memo(function EditWishlist({
             key="privacySwitch"
             after={
               <Switch
-                  disabled={isDeleting || isSaving}
+                  disabled={isBusy}
                   checked={isPrivate}
                   onChange={handlePressIsPrivate}
               />
@@ -157,26 +162,32 @@ export const EditWishlist: FC<editWishlistProps> = memo(function EditWishlist({
         </Cell>
         {isPrivate &&  <Cell
             key="accessList"
-            disabled={isDeleting || isSaving}
+            disabled={isBusy}
             after={<Badge type="number">{usersWithAccess.length}</Badge>}
             onClick={handleUsersWithAccessPress}
         >
           {t('wishlist.accessList')}
         </Cell>}
         {onOpenLinkAccess && <Cell
-          disabled={isDeleting || isSaving}
+          disabled={isBusy}
           after={<Navigation/>}
           onClick={onOpenLinkAccess}
         >
           {t('wishlist.linkAccess.title')}
         </Cell>}
+        {onRotateShareLink && <ButtonCell
+          disabled={isBusy}
+          onClick={onRotateShareLink}
+        >
+          {t(isRotatingLink ? 'wishlist.linkAccess.rotating' : 'wishlist.linkAccess.rotate')}
+        </ButtonCell>}
       </Section>
 
       {/* Split Requests Privacy Settings Section */}
       <Section
         header={t('wishlist.splitRequests')}
       >
-        <Select onChange={handleSaveSplitRequestsVisibility}>
+        <Select disabled={isBusy} onChange={handleSaveSplitRequestsVisibility}>
           {splitRequestsVisibilityOptions.map((option) => {
             return <option key={option.key} value={option.key} selected={splitRequestsVisibility === option.key}>{t(option.translationKey)}</option>
           })}
@@ -190,7 +201,7 @@ export const EditWishlist: FC<editWishlistProps> = memo(function EditWishlist({
           size="m"
           stretched
           onClick={handleSave}
-          disabled={!title.trim() || isSaving || isDeleting}
+          disabled={!title.trim() || isBusy}
           loading={isSaving}
         >
           {t('wishlist.save')}
@@ -199,7 +210,7 @@ export const EditWishlist: FC<editWishlistProps> = memo(function EditWishlist({
 
       {onDelete && <Section>
         <ButtonCell
-         disabled={isDeleting || isSaving}
+         disabled={isBusy}
          mode="destructive"
          before={<Icon28Cancel/>}
          onClick={handleDelete}

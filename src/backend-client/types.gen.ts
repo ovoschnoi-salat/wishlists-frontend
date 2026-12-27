@@ -59,6 +59,10 @@ export type ServiceIncomingFriendsRequestsCountResponse = {
     count?: number;
 };
 
+export type ServiceRotateWishlistShareLinkResponse = {
+    share_uuid?: string;
+};
+
 export type ServiceSplitRequestPrivacy = 'unknown' | 'invisible_to_owner' | 'visible_to_owner';
 
 export type ServiceUpdateWishlistRequest = {
@@ -1238,6 +1242,48 @@ export type GetApiUserWishlistItemsResponses = {
 };
 
 export type GetApiUserWishlistItemsResponse = GetApiUserWishlistItemsResponses[keyof GetApiUserWishlistItemsResponses];
+
+export type PostApiUserWishlistShareRotateData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Wishlist ID
+         */
+        wishlist_id: number;
+    };
+    url: '/api/user/wishlist/share/rotate';
+};
+
+export type PostApiUserWishlistShareRotateErrors = {
+    /**
+     * Bad Request
+     */
+    400: SubcodeErrorsResponse;
+    /**
+     * Unauthorized
+     */
+    401: SubcodeErrorsResponse;
+    /**
+     * Not Found
+     */
+    404: SubcodeErrorsResponse;
+    /**
+     * Internal Server Error
+     */
+    500: SubcodeErrorsResponse;
+};
+
+export type PostApiUserWishlistShareRotateError = PostApiUserWishlistShareRotateErrors[keyof PostApiUserWishlistShareRotateErrors];
+
+export type PostApiUserWishlistShareRotateResponses = {
+    /**
+     * OK
+     */
+    200: ServiceRotateWishlistShareLinkResponse;
+};
+
+export type PostApiUserWishlistShareRotateResponse = PostApiUserWishlistShareRotateResponses[keyof PostApiUserWishlistShareRotateResponses];
 
 export type GetApiUserWishlistsData = {
     body?: never;
