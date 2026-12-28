@@ -206,7 +206,6 @@ export const deleteApiUserWishlist = <ThrowOnError extends boolean = false>(opti
  * updates wishlist and its access grants
  *
  * For a private wishlist, an omitted users_with_access preserves friend grants and an empty array clears them.
- * An optional users_with_link_access array retains only the listed existing link grants. Omit it to preserve all link grants.
  */
 export const patchApiUserWishlist = <ThrowOnError extends boolean = false>(options: Options<PatchApiUserWishlistData, ThrowOnError>) => (options.client ?? client).patch<PatchApiUserWishlistResponses, PatchApiUserWishlistErrors, ThrowOnError>({
     security: [{ name: 'Authorization', type: 'apiKey' }],
@@ -243,7 +242,7 @@ export const getApiUserWishlistAccess = <ThrowOnError extends boolean = false>(o
 /**
  * revokes one user's link access to a wishlist owned by the caller
  *
- * Opening the current share link can grant access again.
+ * Revoking the grant clears the user's reservations and split requests in this wishlist. Opening the current share link can grant access again.
  */
 export const deleteApiUserWishlistAccessLink = <ThrowOnError extends boolean = false>(options: Options<DeleteApiUserWishlistAccessLinkData, ThrowOnError>) => (options.client ?? client).delete<DeleteApiUserWishlistAccessLinkResponses, DeleteApiUserWishlistAccessLinkErrors, ThrowOnError>({
     security: [{ name: 'Authorization', type: 'apiKey' }],

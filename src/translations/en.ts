@@ -25,7 +25,7 @@ export const en: TranslationType = {
       empty: "No one has access by link yet",
       remove: "Remove",
       confirmTitle: "Remove link access?",
-      confirmMessage: "This user can regain access by opening the current link.",
+      confirmMessage: "This user can regain access by opening the current link. All user's reservations and share requests in this wishlist will be removed!",
       removeError: "Could not remove link access",
       retry: "Reload access list",
       rotate: "Renew wishlist share link",
@@ -123,7 +123,7 @@ export const en: TranslationType = {
     accept: "Accept",
     deny: "Deny",
     remove: "Remove from friends",
-    removeQuestion: "Remove @{{username}} from friends?",
+    removeQuestion: "Remove @{{username}} from friends? All reservations and split requests on each other’s wishlists will be deleted.",
     toast: {
       removing: "Removing from friends...",
       removed: "Removed from friends successfully",

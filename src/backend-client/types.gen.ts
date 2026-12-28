@@ -71,7 +71,6 @@ export type ServiceUpdateWishlistRequest = {
     split_request_privacy?: ServiceSplitRequestPrivacy;
     title?: string;
     users_with_access?: Array<number>;
-    users_with_link_access?: Array<number>;
 };
 
 export type ServiceUserSettings = {
